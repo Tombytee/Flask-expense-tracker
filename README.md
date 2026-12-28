@@ -1,38 +1,108 @@
-# Flask Expense Tracker
-
-A beginner Flask web app to record daily expenses and see spending by category.
-
-## Features
-- Add an expense (description, amount, category)
-- View all expenses with the total
-- Category-wise summary with percentage share
-- Input validation with friendly error messages
-
-## Routes
+# 💸 Expense Tracker
+ 
+A simple web app to record daily spending and see where the money goes, built with **Python Flask**.
+ 
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-templates-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-styling-1572B6)
+ 
+![Home page](screenshots/1_home.png)
+ 
+## ✨ Features
+ 
+- ➕ Add an expense with a description, amount and category
+- 📋 See all expenses with the total amount spent
+- 📊 Category-wise summary with percentage share
+- ✅ Input validation with friendly error messages
+- 🔁 Refreshing after saving does not add the expense twice
+ 
+## 🧭 Routes
+ 
 | Route | Method | Purpose |
 |---|---|---|
-| `/` | GET | List expenses and total |
-| `/add` | GET, POST | Show the form and save an expense |
+| `/` | GET | List all expenses and the total |
+| `/add` | GET, POST | Show the form, check and save the input |
 | `/result/<number>` | GET | Confirm the saved expense |
-| `/summary` | GET | Category-wise totals |
+| `/summary` | GET | Category totals and percentage share |
 | `/about` | GET | About the app |
-
-## How to run
-1. Install Python 3.9 or newer.
-2. Open a terminal in the project folder.
-3. Create and activate a virtual environment:
-   - Windows: `python -m venv venv` then `venv\Scripts\activate`
-   - Mac/Linux: `python3 -m venv venv` then `source venv/bin/activate`
-4. Install Flask: `pip install -r requirements.txt`
-5. Start the app: `python app.py`
-6. Open http://127.0.0.1:5000 in your browser.
-
-Data is stored in memory, so it is cleared when the app stops.
-
-## Screenshots
-![Home](screenshots/1_home.png)
-![Add expense](screenshots/2_form.png)
-![Validation error](screenshots/3_error.png)
-![Saved](screenshots/4_result.png)
-![Summary](screenshots/5_summary.png)
-![About](screenshots/6_about.png)
+ 
+## 🚀 How to run
+ 
+You need Python 3.9 or newer.
+ 
+```bash
+git clone https://github.com/Tombytee/Flask-expense-tracker.git
+cd Flask-expense-tracker
+```
+ 
+Create and activate a virtual environment.
+ 
+Windows:
+ 
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+ 
+Mac or Linux:
+ 
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+ 
+Install Flask and start the app:
+ 
+```bash
+pip install -r requirements.txt
+python app.py
+```
+ 
+Open http://127.0.0.1:5000 in your browser.
+ 
+## 📁 Project structure
+ 
+```
+Flask-expense-tracker/
+├── app.py              # Flask routes and input validation
+├── requirements.txt
+├── README.md
+├── templates/          # HTML pages
+├── static/
+│   └── style.css
+└── screenshots/
+```
+ 
+## 🖼️ Screenshots
+ 
+| Add expense | Input validation |
+|---|---|
+| ![Add expense form](screenshots/2_form.png) | ![Validation error](screenshots/3_error.png) |
+ 
+| Expense saved | Category summary |
+|---|---|
+| ![Saved expense](screenshots/4_result.png) | ![Category summary](screenshots/5_summary.png) |
+ 
+## 🛡️ Input validation
+ 
+The app shows an error message when:
+ 
+- the description is blank or longer than 50 characters
+- the amount is blank, not a number, zero or negative
+- the amount is more than 10,00,000
+- the category is not in the list
+ 
+## 📝 Note
+ 
+There is no database, so expenses are cleared when the app stops.
+ 
+## 🔮 Future improvements
+ 
+- Edit and delete expenses
+- Save data in a database
+- Monthly budget and reports
+ 
+## 👤 Author
+ 
+**Rudra Pratap Sahu**
