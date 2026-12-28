@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Expense saved{% endblock %}
+{% block content %}
+<h1>Expense saved</h1>
+<p><b>{{ item.title }}</b>: Rs. {{ "%.2f"|format(item.amount) }} in {{ item.category }}.</p>
+<p>Total in {{ item.category }}: <b>Rs. {{ "%.2f"|format(category_total) }}</b></p>
+<p class="total">Total spent: <b>Rs. {{ "%.2f"|format(total) }}</b></p>
+<p><a class="button" href="{{ url_for('add') }}">Add another</a> <a href="{{ url_for('index') }}">View all expenses</a></p>
+{% endblock %}

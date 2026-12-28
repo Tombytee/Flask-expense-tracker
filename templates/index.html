@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your expenses</h1>
+<p class="total">Total spent: <b>Rs. {{ "%.2f"|format(total) }}</b></p>
+{% if expenses %}
+<table>
+  <tr><th>Date</th><th>Description</th><th>Category</th><th class="num">Amount (Rs.)</th></tr>
+  {% for item in expenses %}
+  <tr>
+    <td>{{ item.date }}</td>
+    <td>{{ item.title }}</td>
+    <td>{{ item.category }}</td>
+    <td class="num">{{ "%.2f"|format(item.amount) }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No expenses yet. Add your first one.</p>
+{% endif %}
+<p><a class="button" href="{{ url_for('add') }}">Add expense</a></p>
+{% endblock %}
