@@ -1,22 +1,30 @@
 {% extends "base.html" %}
 {% block title %}Add expense{% endblock %}
 {% block content %}
-<h1>Add an expense</h1>
-{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
-<form method="post" action="{{ url_for('add') }}" novalidate>
-  <label for="title">What did you spend on?</label>
-  <input id="title" name="title" value="{{ form.get('title', '') }}">
+<section class="card narrow">
+  <h1>Add an expense</h1>
+  <p class="muted">Note it down before you forget.</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="{{ url_for('add') }}" novalidate>
+    <label for="amount">Amount</label>
+    <div class="money"><span>₹</span><input id="amount" name="amount" inputmode="decimal" placeholder="0.00" value="{{ form.get('amount', '') }}"></div>
 
-  <label for="amount">Amount (Rs.)</label>
-  <input id="amount" name="amount" inputmode="decimal" value="{{ form.get('amount', '') }}">
+    <label for="title">What did you spend on?</label>
+    <input id="title" name="title" placeholder="Lunch at canteen" value="{{ form.get('title', '') }}">
 
-  <label for="category">Category</label>
-  <select id="category" name="category">
-    {% for c in categories %}
-    <option {% if form.get('category') == c %}selected{% endif %}>{{ c }}</option>
-    {% endfor %}
-  </select>
+    <fieldset>
+      <legend>Category</legend>
+      <div class="chips">
+        {% for c in categories %}
+        <label class="chip" style="--c: {{ style_for(c)[1] }}">
+          <input type="radio" name="category" value="{{ c }}" {% if form.get('category', categories[0]) == c %}checked{% endif %}>
+          <span>{{ style_for(c)[0] }} {{ c }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
 
-  <button type="submit">Save expense</button>
-</form>
+    <button class="button wide" type="submit">Save expense</button>
+  </form>
+</section>
 {% endblock %}

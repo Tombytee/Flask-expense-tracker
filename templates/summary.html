@@ -1,20 +1,29 @@
 {% extends "base.html" %}
 {% block title %}Summary{% endblock %}
 {% block content %}
-<h1>Spending by category</h1>
-<p class="total">Total spent: <b>Rs. {{ "%.2f"|format(total) }}</b></p>
-{% if rows %}
-<table>
-  <tr><th>Category</th><th class="num">Amount (Rs.)</th><th class="num">Share</th></tr>
-  {% for row in rows %}
-  <tr>
-    <td>{{ row.category }}</td>
-    <td class="num">{{ "%.2f"|format(row.amount) }}</td>
-    <td class="num">{{ "%.1f"|format(row.percent) }}%</td>
-  </tr>
-  {% endfor %}
-</table>
-{% else %}
-<p>Nothing to summarise yet. <a href="{{ url_for('add') }}">Add an expense</a>.</p>
-{% endif %}
+<section class="card">
+  <h1>Spending by category</h1>
+  {% if rows %}
+  <div class="summary">
+    <div class="donut" style="background: conic-gradient({{ chart }})">
+      <p class="total">Total spent<b>₹{{ "{:,.2f}".format(total) }}</b></p>
+    </div>
+    <ul class="bars">
+      {% for row in rows %}
+      <li style="--c: {{ style_for(row.category)[1] }}">
+        <div><span>{{ style_for(row.category)[0] }} {{ row.category }}</span><b>₹{{ "{:,.2f}".format(row.amount) }}</b></div>
+        <div class="track"><i style="width: {{ row.percent }}%"></i></div>
+        <small>{{ "%.1f"|format(row.percent) }}% of total</small>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% else %}
+  <div class="empty">
+    <span>📊</span>
+    <p>Nothing to summarise yet.</p>
+    <a class="button" href="{{ url_for('add') }}">Add an expense</a>
+  </div>
+  {% endif %}
+</section>
 {% endblock %}
