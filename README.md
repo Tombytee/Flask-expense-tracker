@@ -28,7 +28,38 @@ A simple web app to record daily spending and see where the money goes, built wi
 | `/summary` | GET | Category totals and percentage share |
 | `/about` | GET | About the app |
 
-## 🚀 How to run
+## ☁️ Run in GitHub Codespaces
+
+No installation is needed on your computer.
+
+1. On this repository page, click the green **Code** button.
+2. Open the **Codespaces** tab and click **Create codespace on main**.
+3. Wait for the terminal to appear, then run:
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+4. Click **Open in Browser** in the popup. No popup? Open the **Ports** tab and click the globe icon next to port **5000**.
+5. To stop the app, press `Ctrl + C` in the terminal.
+
+To run it again later, open https://github.com/codespaces, start your codespace and run:
+
+```bash
+git pull
+pip install -r requirements.txt
+python app.py
+```
+
+| Problem | Fix |
+|---|---|
+| `No module named 'flask'` | Run `pip install -r requirements.txt` |
+| `Address already in use` | Run `pkill -f app.py`, then `python app.py` |
+| Page shows error 502 | Check that `python app.py` is still running |
+| `No such file or directory: app.py` | Run `cd /workspaces/Flask-expense-tracker` |
+
+## 💻 Run on your computer
 
 You need Python 3.9 or newer.
 
